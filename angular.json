@@ -27,6 +27,7 @@
               }
             ],
             "styles": [
+              "src/custom-theme.scss",
               "src/styles.sass"
             ]
           },
@@ -87,5 +88,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "6df206cc-a977-46c7-9a72-91deebe2d2d0"
   }
 }
