@@ -1,0 +1,17 @@
+:host ::ng-deep .mat-mdc-list-item-unscoped-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+:host ::ng-deep .mat-mdc-form-field-subscript-wrapper  {
+    display: none;
+}
+
+.book-marked {
+    color: #ff9f00 !important;
+    &__bg {
+        background-color: #ff9f00;
+    }
+}

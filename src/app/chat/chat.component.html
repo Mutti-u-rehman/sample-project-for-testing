@@ -1,0 +1,73 @@
+<div class="chat-container">
+  <!-- Sidebar -->
+  <mat-card class="chat-sidebar">
+    <div class="sidebar-header">
+      <h3>New Session</h3>
+      <button mat-icon-button color="primary" (click)="startNewSession()">
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+
+    <mat-nav-list>
+      @for (session of sessions; track $index) {
+        <mat-list-item
+          (click)="selectSession(session)"
+          [class.active]="session.id === currentSession?.id">
+  
+          @if (session.editing) {
+            <input
+              matInput
+              [value]="session.title"
+              (blur)="renameSession(session, $event.target.value)"
+              (keyup.enter)="renameSession(session, $event.target.value)"
+              autofocus />
+          } @else {
+            <div class="title_wrapper">
+              <button
+                mat-icon-button
+                (click)="toggleBookmark(session)">
+                <mat-icon [ngClass]="{'book-marked': session.isFavorite}">
+                  {{ session.isFavorite ? 'star' : 'star_border' }}
+                </mat-icon>
+             </button>
+              <span class="truncate">{{ session.title }}</span>
+            </div>
+            <button mat-icon-button (click)="toggleEdit(session); $event.stopPropagation()">
+              <mat-icon>edit</mat-icon>
+            </button>
+          }
+  
+        </mat-list-item>
+      }
+    </mat-nav-list>
+
+    
+  </mat-card>
+
+  <!-- Main Chat Window -->
+   @if(currentSession) {
+     <mat-card class="chat-main">
+       <div class="chat-body">
+        @for (msg of currentSession.messages; track $index) {
+          <div
+            class="chat-message"
+            [ngClass]="msg.sender">
+            <span>{{ msg.text }}</span>
+          </div>
+        }
+       </div>
+   
+       <!-- Input -->
+       <div class="chat-input">
+         <mat-form-field class="input-box" appearance="outline">
+           <input matInput [(ngModel)]="userInput" (keyup.enter)="sendMessage()" placeholder="Type a message..." />
+         </mat-form-field>
+         <button mat-flat-button color="primary" (click)="sendMessage()">Send</button>
+       </div>
+     </mat-card>
+   } @else {
+     <mat-card class="chat-main">
+       <p>Start a new chat from the left sidebar.</p>
+     </mat-card>
+   }
+</div>
